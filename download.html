@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Klassify - Android App</title>
+  <meta name="description" content="Download the Klassify Android app - simple attendance for schools and colleges.">
+  <meta property="og:title" content="Download Klassify">
+  <meta property="og:description" content="Klassify is an Android app that helps schools and colleges take, track and report student attendance.">
+  <meta property="og:image" content="https://klassify.site/Assets/icon.png">
+  <link rel="shortcut icon" href="Assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Download page only. Uses the same colour variables as style.css (so dark mode works too). */
+    .dl-hero{display:flex;flex-wrap:wrap;align-items:center;gap:20px 24px;margin:18px 0 6px}
+    .dl-hero img{width:96px;height:96px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+    .dl-hero h1{margin:0 0 .15em}
+    .dl-hero p{margin:0}
+    .dl-action{margin:22px 0 8px}
+    .btn{
+      display:inline-block;padding:14px 26px;border-radius:10px;
+      background:var(--brand);color:#fff;font-weight:700;font-size:1.05rem;
+      text-decoration:none;border:0;cursor:pointer;line-height:1.3
+    }
+    .btn:hover{filter:brightness(1.08)}
+    .btn:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+    .btn[aria-disabled="true"]{background:var(--muted);cursor:not-allowed;filter:none;pointer-events:none}
+    @media (prefers-color-scheme:dark){.btn{color:#0b1220}}
+    .dl-meta{margin:10px 0 0}
+    ol.steps{padding-left:1.3em;margin:.5em 0 0}
+    ol.steps li{margin:.5em 0}
+    details.card summary{cursor:pointer;font-weight:600}
+    details.card p{margin:.7em 0 0}
+    @media (max-width:480px){
+      .btn{display:block;text-align:center;width:100%}
+      .dl-hero img{width:80px;height:80px;border-radius:18px}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="index.html">Klassify</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="download.html">Download</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="dl-hero">
+      <img src="Assets/icon.png" alt="Klassify app icon" width="96" height="96">
+      <div>
+        <h1>Download Klassify</h1>
+        <p class="muted">Simple attendance for schools and colleges &middot; Android app</p>
+      </div>
+    </section>
+
+    <div class="dl-action">
+      <a id="dl-btn" class="btn" href="downloads/Klassify.apk" download="Klassify.apk">Download Klassify (APK)</a>
+      <p class="dl-meta muted" id="dl-meta">For Android phones. This is the direct-download version of Klassify.</p>
+    </div>
+
+    <h2>How to install</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>Tap <strong>Download Klassify (APK)</strong> above on your Android phone and wait for the download to finish.</li>
+        <li>Open the downloaded file (from the browser's download bar or your phone's <em>Downloads</em> folder).</li>
+        <li>If your phone asks, allow your browser (or file manager) to <strong>install apps from this source</strong>, then go back and tap <strong>Install</strong>.</li>
+        <li>Open <strong>Klassify</strong> and sign in with your Google account.</li>
+      </ol>
+    </div>
+
+    <details class="card" open>
+      <summary>My phone shows a security warning. Is that normal?</summary>
+      <p>Yes. Your browser may ask you to confirm the download of an APK file (choose <strong>Download anyway</strong>
+        or <strong>Keep</strong>). Apps installed from a file instead of the Play Store also often show a notice such as
+        &ldquo;unknown app&rdquo; or a Google Play Protect prompt. You can tap <strong>More details</strong> and then
+        <strong>Install anyway</strong>. Only install Klassify from this page, and if you are unsure, ask your institution
+        or write to us first.</p>
+    </details>
+
+    <details class="card">
+      <summary>Does Klassify work on iPhone?</summary>
+      <p>Not at the moment. This download is for Android phones only.</p>
+    </details>
+
+    <h2>Learn more</h2>
+    <p>
+      <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; Questions?
+      Write to <a href="mailto:ghostog003@gmail.com">ghostog003@gmail.com</a>
+    </p>
+  </main>
+
+  <footer>
+    &copy; 2026 Klassify. Klassify is an attendance management app for schools and colleges.<br>
+    Contact: <a href="mailto:ghostog003@gmail.com">ghostog003@gmail.com</a>
+  </footer>
+
+  <script>
+    // Optional, fails silently: shows the file size, and shows a clear message if the APK file has not been uploaded yet.
+    (function () {
+      var btn = document.getElementById('dl-btn');
+      var meta = document.getElementById('dl-meta');
+      if (!btn || !meta || !window.fetch) return;
+      fetch(btn.getAttribute('href'), { method: 'HEAD', cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) {
+            btn.setAttribute('aria-disabled', 'true');
+            btn.removeAttribute('href');
+            meta.textContent = 'The download is not available right now. Please try again a little later.';
+            return;
+          }
+          var len = parseInt(res.headers.get('content-length') || '', 10);
+          if (len > 0) {
+            var mb = (len / (1024 * 1024)).toFixed(1);
+            meta.textContent = 'For Android phones \u00b7 ' + mb + ' MB';
+          }
+        })
+        .catch(function () { /* keep the default text and a working button */ });
+    })();
+  </script>
+</body>
+
+</html>
