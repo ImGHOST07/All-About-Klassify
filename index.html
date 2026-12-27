@@ -11,6 +11,13 @@
   <meta name="google-site-verification" content="WRIsDSZ6Fb5-C58_uSS3UocCd0bAPYZfSE0jHE0azc4" />
   <link rel="shortcut icon" href="Assets/icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* 27 Dec: "Download the Android app" button on the home page */
+    .btn{display:inline-block;padding:13px 24px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;line-height:1.3}
+    .btn:hover{filter:brightness(1.08)}
+    @media (prefers-color-scheme:dark){.btn{color:#0b1220}}
+    @media (max-width:480px){.btn{display:block;text-align:center}}
+  </style>
 </head>
 
 <body>
@@ -18,6 +25,7 @@
     <a class="brand" href="index.html">Klassify</a>
     <nav>
       <a href="index.html">Home</a>
+      <a href="download.html">Download</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Service</a>
     </nav>
@@ -27,6 +35,8 @@
     <h1>Klassify &mdash; simple attendance for schools and colleges</h1>
     <p>Klassify is a mobile app that helps schools and colleges take, track and report student attendance without paper
       registers.</p>
+
+    <p><a class="btn" href="download.html">Download the Android app</a></p>
 
     <h2>What Klassify does</h2>
     <div class="card">

@@ -1,6 +1,0 @@
-Put your APK in THIS folder and name it exactly:   Klassify.apk
-
-Final path in the website folder:  downloads/Klassify.apk
-The Download button on download.html points to this file.
-To ship a new version later, replace this file with the new APK (same name).
-(You can delete this text file once Klassify.apk is here.)
